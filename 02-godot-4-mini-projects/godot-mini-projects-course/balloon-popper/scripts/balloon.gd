@@ -4,6 +4,8 @@ extends Area3D
 @export var size_increase: float = 0.2
 @export var score_to_give: int = 1
 
+@onready var manager: Node = %BalloonManager
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -32,5 +34,5 @@ func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3,
 	clicks_to_pop -= 1
 
 	if clicks_to_pop <= 0:
-		
+		manager.increase_score(score_to_give)
 		queue_free()

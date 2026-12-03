@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://csym6wypip7p3"]
 
-[ext_resource type="ArrayMesh" uid="uid://cahvjn124qo8i" path="res://balloon-popper/assets/balloon/Balloon.obj" id="1_3hpdb"]
-[ext_resource type="Material" uid="uid://b2qa31hbw26hk" path="res://balloon-popper/assets/balloon/balloon_red_material.tres" id="1_7ukni"]
-[ext_resource type="Script" uid="uid://cg0y72xotsdw4" path="res://balloon-popper/scripts/balloon.gd" id="1_s4s5g"]
+[ext_resource type="Script" uid="uid://cqeap5j1eg8ut" path="res://balloon-popper/scripts/balloon_manager.gd" id="1_r08k2"]
+[ext_resource type="PackedScene" uid="uid://dnhf48oqrxj7k" path="res://balloon-popper/scenes/balloon.tscn" id="2_7ukni"]
 
 [sub_resource type="Environment" id="Environment_o5ucb"]
 background_mode = 1
 background_color = Color(0.43989998, 0.79099005, 0.83, 1)
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_o5ucb"]
-radius = 0.6541284
 
 [node name="Main" type="Node3D" unique_id=1380372368]
 
@@ -21,17 +17,30 @@ transform = Transform3D(0.59275234, -0.68301266, -0.42677677, 0.5890114, 0.00623
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1135123790]
 environment = SubResource("Environment_o5ucb")
 
+[node name="BalloonManager" type="Node" parent="." unique_id=963287340]
+unique_name_in_owner = true
+script = ExtResource("1_r08k2")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=543852795]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012, 0.001, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012, 0.001, 5.871217)
+fov = 45.8
 
-[node name="Balloon" type="Area3D" parent="." unique_id=628605701]
-script = ExtResource("1_s4s5g")
+[node name="Balloons" type="Node3D" parent="." unique_id=1697341500]
 
-[node name="Model" type="MeshInstance3D" parent="Balloon" unique_id=994082068]
-material_override = ExtResource("1_7ukni")
-mesh = ExtResource("1_3hpdb")
+[node name="Balloon01" parent="Balloons" unique_id=298875395 instance=ExtResource("2_7ukni")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18276739, -0.31180733, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Balloon" unique_id=390645008]
-shape = SubResource("SphereShape3D_o5ucb")
+[node name="Balloon02" parent="Balloons" unique_id=1143574025 instance=ExtResource("2_7ukni")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9409943, 0.7404206, 0)
 
-[connection signal="input_event" from="Balloon" to="Balloon" method="_on_input_event"]
+[node name="Balloon03" parent="Balloons" unique_id=1959105934 instance=ExtResource("2_7ukni")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4363484, 0.97983694, 0)
+
+[node name="Balloon04" parent="Balloons" unique_id=460131341 instance=ExtResource("2_7ukni")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4245672, -1.2742379, 0)
+
+[node name="Balloon05" parent="Balloons" unique_id=162990762 instance=ExtResource("2_7ukni")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.113623, -1.3738828, 0)
+
+[node name="Balloon06" parent="Balloons" unique_id=749856584 instance=ExtResource("2_7ukni")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5136608, 1.7042195, 0)
