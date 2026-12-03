@@ -9,6 +9,43 @@ background_color = Color(0.43989998, 0.79099005, 0.83, 1)
 
 [node name="Main" type="Node3D" unique_id=1380372368]
 
+[node name="UI" type="Control" parent="." unique_id=760226981]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=1194868634]
+layout_mode = 1
+offset_right = 105.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MarginContainer" unique_id=190544372]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ScoreTextLabel" type="Label" parent="UI/MarginContainer/HBoxContainer" unique_id=2046153197]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.50980395)
+theme_override_font_sizes/font_size = 24
+text = "SCORE"
+
+[node name="ScoreValueLabel" type="Label" parent="UI/MarginContainer/HBoxContainer" unique_id=1204073310]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.50980395)
+theme_override_font_sizes/font_size = 24
+text = "999"
+
 [node name="Environment" type="Node3D" parent="." unique_id=290951611]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=620591749]
