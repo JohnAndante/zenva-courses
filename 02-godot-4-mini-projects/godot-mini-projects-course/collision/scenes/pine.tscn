@@ -17,7 +17,7 @@ roughness_texture = SubResource("NoiseTexture2D_vwbo5")
 material = SubResource("StandardMaterial3D_g3fih")
 top_radius = 0.3
 bottom_radius = 0.4
-height = 1.0
+height = 1.5869141
 
 [sub_resource type="Gradient" id="Gradient_vbkum"]
 offsets = PackedFloat32Array(0, 0.08128669, 0.15146214, 0.21578962, 0.32105276, 0.37368435, 0.4321639, 0.5023393, 0.5549709, 0.6426902, 0.7187136, 0.78304106, 0.8532165, 0.90000015, 0.9467838, 1)
@@ -31,43 +31,44 @@ albedo_texture = SubResource("GradientTexture1D_wak43")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_g3fih"]
 material = SubResource("StandardMaterial3D_vwbo5")
-top_radius = 0.2
-bottom_radius = 1.0
+top_radius = 0.4
+bottom_radius = 1.2
 height = 1.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_fsrw3"]
 material = SubResource("StandardMaterial3D_vwbo5")
-top_radius = 0.1
+top_radius = 0.15
 bottom_radius = 0.8
 height = 1.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_vj1e4"]
 material = SubResource("StandardMaterial3D_vwbo5")
 top_radius = 0.0
-bottom_radius = 0.6
+bottom_radius = 0.55
 height = 1.0
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_o5ucb"]
-height = 1.7944336
-radius = 0.69873047
+height = 2.3706665
+radius = 0.5126953
 
-[node name="Pine" type="Area3D" unique_id=1928295313]
+[node name="Pine" type="Area3D" unique_id=1928295313 groups=["Tree"]]
 
 [node name="Wood" type="MeshInstance3D" parent="." unique_id=338221445]
+transform = Transform3D(0.99971527, 0.0238605, 0, -0.0238605, 0.99971527, 0, 0, 0, 1, 0, 0.7948146, 0)
 mesh = SubResource("CylinderMesh_o5ucb")
 
 [node name="LeafsBase" type="MeshInstance3D" parent="." unique_id=397225438]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6529057, 0)
+transform = Transform3D(0.9999812, -0.0061134854, -0.00022805936, 0.006115702, 0.9999048, 0.01298641, 0.0001415672, -0.012369102, 1.0499195, 0.017818928, 1.631721, 0.006562233)
 mesh = SubResource("CylinderMesh_g3fih")
 
 [node name="LeafsMiddle" type="MeshInstance3D" parent="." unique_id=1299253339]
-transform = Transform3D(0.89576995, 0, 0.44451797, 0, 1, 0, -0.44451797, 0, 0.89576995, 0, 1.2685287, 0)
+transform = Transform3D(0.89542556, 0.027725734, 0.44434708, -0.024835879, 0.99961555, -0.0123245865, -0.44451797, 0, 0.89576995, 0.03324485, 2.544008, -0.012753844)
 mesh = SubResource("CylinderMesh_fsrw3")
 
 [node name="LeafsTop" type="MeshInstance3D" parent="." unique_id=1299624649]
-transform = Transform3D(-0.3856856, 0, -0.9226303, 0, 1, 0, 0.9226303, 0, -0.3856856, 0, 1.8244023, 0)
+transform = Transform3D(-0.38488248, -0.02435842, -0.922644, -0.034143195, 0.9993431, -0.012140439, 0.9223337, 0.026829388, -0.3854614, 0, 3.3523417, 0)
 mesh = SubResource("CylinderMesh_vj1e4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1097419451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41198373, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.198688, 0)
 shape = SubResource("CylinderShape3D_o5ucb")

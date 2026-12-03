@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cgcjacfbkat0s"]
 
 [ext_resource type="PackedScene" uid="uid://bphrbskb18v3c" path="res://collision/scenes/pine.tscn" id="1_vbkum"]
+[ext_resource type="ArrayMesh" uid="uid://umdyex7kkx50" path="res://collision/assets/character-female-b.obj" id="2_fsrw3"]
 
 [sub_resource type="Environment" id="Environment_o5ucb"]
 background_mode = 1
@@ -8,10 +9,34 @@ background_color = Color(0.08948151, 0.61042196, 0.9285236, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_o5ucb"]
 lightmap_size_hint = Vector2i(79, 58)
-size = Vector3(10, 0.25, 5)
+size = Vector3(20, 0.25, 10)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o5ucb"]
-size = Vector3(10, 0.25, 5)
+size = Vector3(20, 0.25, 10)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fsrw3"]
+friction = 0.0
+
+[sub_resource type="Gradient" id="Gradient_fsrw3"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.9976935, 0.1939984, 0.5193631, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nl8qr"]
+gradient = SubResource("Gradient_fsrw3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fsrw3"]
+albedo_texture = SubResource("GradientTexture1D_nl8qr")
+metallic = 0.48
+metallic_specular = 0.59
+rim_enabled = true
+rim = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_g3fih"]
+material = SubResource("StandardMaterial3D_fsrw3")
+size = Vector3(0.1, 0.05, 0.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fsrw3"]
+size = Vector3(0.7249756, 0.7439575, 0.35058594)
 
 [node name="CollisionMain" type="Node3D" unique_id=462534002]
 
@@ -21,7 +46,8 @@ size = Vector3(10, 0.25, 5)
 environment = SubResource("Environment_o5ucb")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=2124740140]
-transform = Transform3D(5.9604645e-08, 0.8660254, -0.5, -1.0323828e-07, 0.5, 0.8660254, 1, 3.5527133e-15, 1.1920929e-07, 0, 8.4230995, 0)
+transform = Transform3D(-0.0030516237, 0.9615581, 0.2745849, 0.22309054, -0.26701126, 0.93751574, 0.9747929, 0.06411825, -0.21369967, 0, 8.4230995, 0)
+shadow_enabled = true
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1619549180]
 
@@ -33,5 +59,44 @@ mesh = SubResource("BoxMesh_o5ucb")
 transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_o5ucb")
 
-[node name="Pine" parent="." unique_id=1928295313 instance=ExtResource("1_vbkum")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3473864, -0.59003294, 0)
+[node name="Pine01" parent="." unique_id=1928295313 instance=ExtResource("1_vbkum")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.326453, -0.59003294, -3.0053587)
+
+[node name="Pine02" parent="." unique_id=1522682162 instance=ExtResource("1_vbkum")]
+transform = Transform3D(0.5709711, 0, -0.8209702, 0, 1, 0, 0.8209702, 0, 0.5709711, 1.2178175, 0.2418052, 2.8427968)
+
+[node name="Pine03" parent="." unique_id=1298387421 instance=ExtResource("1_vbkum")]
+transform = Transform3D(0.89147264, 0, -0.45307454, 0, 1, 0, 0.45307454, 0, 0.89147264, -8.296466, -2.3411465, -4.44084)
+
+[node name="Pine04" parent="." unique_id=1753406666 instance=ExtResource("1_vbkum")]
+transform = Transform3D(0.9119135, 0, 0.41038242, 0, 1, 0, -0.41038242, 0, 0.9119135, -4.6675177, -1.4469563, 0.7866895)
+
+[node name="Pine05" parent="." unique_id=1756524847 instance=ExtResource("1_vbkum")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.131094, -2.5039642, 3.0900054)
+
+[node name="Player" type="RigidBody3D" parent="." unique_id=1800987676]
+transform = Transform3D(0.9740426, -0.22636458, 0, 0.22636458, 0.9740426, 0, 0, 0, 1, 8.281552, 3.0156136, 0)
+physics_material_override = SubResource("PhysicsMaterial_fsrw3")
+
+[node name="Skies" type="Node3D" parent="Player" unique_id=1818554172]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Ski01" type="MeshInstance3D" parent="Player/Skies" unique_id=569245790]
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 0.09, 0, 0)
+mesh = SubResource("BoxMesh_g3fih")
+
+[node name="Ski02" type="MeshInstance3D" parent="Player/Skies" unique_id=492057153]
+transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, -0.09, 0, 0)
+mesh = SubResource("BoxMesh_g3fih")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="Player" unique_id=766484548]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("2_fsrw3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1849091960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0040893555, 0.3111267, 0)
+shape = SubResource("BoxShape3D_fsrw3")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1736378573]
+transform = Transform3D(-2.9802319e-08, 0, 1, 0, 1, 0, -1, 0, -2.9802319e-08, 2.8965836, 1.8372626, 0)
+current = true
