@@ -51,7 +51,7 @@ height = 1.0
 height = 2.3706665
 radius = 0.5126953
 
-[node name="Pine" type="Area3D" unique_id=1928295313 groups=["Tree"]]
+[node name="Pine" type="StaticBody3D" unique_id=1928295313 groups=["Tree"]]
 
 [node name="Wood" type="MeshInstance3D" parent="." unique_id=338221445]
 transform = Transform3D(0.99971527, 0.0238605, 0, -0.0238605, 0.99971527, 0, 0, 0, 1, 0, 0.7948146, 0)
