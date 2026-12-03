@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bphrbskb18v3c" path="res://collision/scenes/pine.tscn" id="1_vbkum"]
 [ext_resource type="ArrayMesh" uid="uid://umdyex7kkx50" path="res://collision/assets/character-female-b.obj" id="2_fsrw3"]
+[ext_resource type="Script" uid="uid://bd675nbkkkbx6" path="res://collision/scripts/player_movement.gd" id="2_vj1e4"]
 
 [sub_resource type="Environment" id="Environment_o5ucb"]
 background_mode = 1
@@ -77,9 +78,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.131094, -2.5039642, 3.0900
 [node name="Player" type="RigidBody3D" parent="." unique_id=1800987676]
 transform = Transform3D(0.9740426, -0.22636458, 0, 0.22636458, 0.9740426, 0, 0, 0, 1, 8.281552, 3.0156136, 0)
 physics_material_override = SubResource("PhysicsMaterial_fsrw3")
+script = ExtResource("2_vj1e4")
 
 [node name="Skies" type="Node3D" parent="Player" unique_id=1818554172]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 2.6645353e-15, 1, 0, 1, 0, -4.371139e-08, -0.078214645, -0.33655334, 0)
 
 [node name="Ski01" type="MeshInstance3D" parent="Player/Skies" unique_id=569245790]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 0.09, 0, 0)
@@ -90,13 +92,13 @@ transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.997
 mesh = SubResource("BoxMesh_g3fih")
 
 [node name="PlayerMesh" type="MeshInstance3D" parent="Player" unique_id=766484548]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 2.6645353e-15, 1, 0, 1, 0, -4.371139e-08, -0.078214645, -0.33655334, 0)
 mesh = ExtResource("2_fsrw3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1849091960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0040893555, 0.3111267, 0)
 shape = SubResource("BoxShape3D_fsrw3")
+debug_color = Color(0.973977, 0, 0.4335307, 0.41960785)
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1736378573]
-transform = Transform3D(-2.9802319e-08, 0, 1, 0, 1, 0, -1, 0, -2.9802319e-08, 2.8965836, 1.8372626, 0)
+transform = Transform3D(-2.9802319e-08, 0, 1.0000001, 0, 1.0000001, 0, -1, 0, -2.9802317e-08, 2.7228289, 1.0895959, 0)
 current = true
