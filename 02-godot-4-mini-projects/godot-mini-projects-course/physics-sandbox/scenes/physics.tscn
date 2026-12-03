@@ -18,7 +18,9 @@ size = Vector2(18, 18)
 environment = SubResource("Environment_g3fih")
 
 [node name="Player" type="RigidBody2D" parent="." unique_id=338232023]
+mass = 10.0
 gravity_scale = 0.0
+linear_damp = 1.0
 script = ExtResource("1_fakdi")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=453956037]

@@ -1,11 +1,10 @@
 extends RigidBody2D
 
+var hit_force: float = 50.0
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		var mouse_pos = get_global_mouse_position()
+		var dir = global_position.direction_to(mouse_pos)
+		apply_impulse(dir * hit_force)
 	pass
