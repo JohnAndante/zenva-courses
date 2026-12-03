@@ -2,10 +2,14 @@
 
 [ext_resource type="ArrayMesh" uid="uid://cahvjn124qo8i" path="res://balloon-popper/assets/balloon/Balloon.obj" id="1_3hpdb"]
 [ext_resource type="Material" uid="uid://b2qa31hbw26hk" path="res://balloon-popper/assets/balloon/balloon_red_material.tres" id="1_7ukni"]
+[ext_resource type="Script" uid="uid://cg0y72xotsdw4" path="res://balloon-popper/scripts/balloon.gd" id="1_s4s5g"]
 
 [sub_resource type="Environment" id="Environment_o5ucb"]
 background_mode = 1
 background_color = Color(0.43989998, 0.79099005, 0.83, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o5ucb"]
+radius = 0.6541284
 
 [node name="Main" type="Node3D" unique_id=1380372368]
 
@@ -17,9 +21,17 @@ transform = Transform3D(0.59275234, -0.68301266, -0.42677677, 0.5890114, 0.00623
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1135123790]
 environment = SubResource("Environment_o5ucb")
 
-[node name="Model" type="MeshInstance3D" parent="." unique_id=994082068]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=543852795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012, 0.001, 2)
+
+[node name="Balloon" type="Area3D" parent="." unique_id=628605701]
+script = ExtResource("1_s4s5g")
+
+[node name="Model" type="MeshInstance3D" parent="Balloon" unique_id=994082068]
 material_override = ExtResource("1_7ukni")
 mesh = ExtResource("1_3hpdb")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=543852795]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012, 0.001, 2)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Balloon" unique_id=390645008]
+shape = SubResource("SphereShape3D_o5ucb")
+
+[connection signal="input_event" from="Balloon" to="Balloon" method="_on_input_event"]

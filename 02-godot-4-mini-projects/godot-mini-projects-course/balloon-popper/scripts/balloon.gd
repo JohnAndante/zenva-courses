@@ -10,9 +10,27 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 
-func _on_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
-	pass # Replace with function body.
+func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if event is not InputEventMouseButton:
+		return
+
+	if event.button_index != MOUSE_BUTTON_LEFT:
+		return
+
+	if not event.is_pressed():
+		return
+
+	var new_scale = scale + Vector3.ONE * size_increase
+	var tween = get_tree().create_tween()
+	
+	tween.tween_property(self, "scale", new_scale, 0.2).set_ease(Tween.EASE_OUT_IN)
+
+	clicks_to_pop -= 1
+
+	if clicks_to_pop <= 0:
+		
+		queue_free()
