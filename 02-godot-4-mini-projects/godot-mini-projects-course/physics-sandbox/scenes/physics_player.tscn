@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dp3h7iw8j4cn7"]
+
+[ext_resource type="Script" uid="uid://0g52idaj0dut" path="res://physics-sandbox/scripts/physics_player.gd" id="1_ykq7n"]
+[ext_resource type="Texture2D" uid="uid://bsg6eky534nb7" path="res://physics-sandbox/assets/PhysicsCharacter.png" id="2_yb6mb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5ucb"]
+size = Vector2(18, 18)
+
+[node name="Player" type="RigidBody2D" unique_id=399678401]
+mass = 10.0
+gravity_scale = 0.0
+linear_damp = 1.0
+script = ExtResource("1_ykq7n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=223449628]
+texture_filter = 1
+texture = ExtResource("2_yb6mb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1143173984]
+shape = SubResource("RectangleShape2D_o5ucb")
+debug_color = Color(0, 0.59607846, 0.7019608, 0.21568628)

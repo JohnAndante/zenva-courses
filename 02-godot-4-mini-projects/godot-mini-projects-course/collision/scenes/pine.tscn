@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bphrbskb18v3c"]
+
+[sub_resource type="Gradient" id="Gradient_l2ent"]
+offsets = PackedFloat32Array(0, 0.13391827, 0.20409371, 0.32105276, 0.43801183, 0.51988316, 0.60175455, 0.6894738, 0.7596493, 0.82397676, 0.9116961, 1)
+colors = PackedColorArray(0.13333334, 0.03529412, 0.003921569, 1, 0.41112557, 0.1472944, 0.0069291196, 1, 0.13278353, 0.03627739, 0.0038747059, 1, 0.4117647, 0.14901961, 0.007843138, 1, 0.13333334, 0.03529412, 0.003921569, 1, 0.38586408, 0.13844049, 0.0074783405, 1, 0.13333334, 0.03529412, 0.003921569, 1, 0.4117647, 0.14901961, 0.007843138, 1, 0.13333334, 0.03529412, 0.003921569, 1, 0.4117647, 0.14901961, 0.007843138, 1, 0.13333334, 0.03529412, 0.003921569, 1, 0.4117647, 0.14901961, 0.007843138, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_g624u"]
+gradient = SubResource("Gradient_l2ent")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vwbo5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3fih"]
+albedo_texture = SubResource("GradientTexture1D_g624u")
+roughness_texture = SubResource("NoiseTexture2D_vwbo5")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o5ucb"]
+material = SubResource("StandardMaterial3D_g3fih")
+top_radius = 0.3
+bottom_radius = 0.4
+height = 1.5869141
+
+[sub_resource type="Gradient" id="Gradient_vbkum"]
+offsets = PackedFloat32Array(0, 0.08128669, 0.15146214, 0.21578962, 0.32105276, 0.37368435, 0.4321639, 0.5023393, 0.5549709, 0.6426902, 0.7187136, 0.78304106, 0.8532165, 0.90000015, 0.9467838, 1)
+colors = PackedColorArray(0.18338662, 0.4314969, 0, 1, 0.22692025, 0.5203398, 0, 1, 0.18431373, 0.43137255, 0, 1, 0.22692025, 0.5203398, 0, 1, 0.18431373, 0.43137255, 0, 1, 0.22692025, 0.5203398, 0, 1, 0.19328353, 0.4501025, 0, 1, 0.18431373, 0.43137255, 0, 1, 0.22692025, 0.5203398, 0, 1, 0.18431373, 0.43137255, 0, 1, 0.22692025, 0.5203398, 0, 1, 0.18431373, 0.43137255, 0, 1, 0.22692025, 0.5203398, 0, 1, 0.18431373, 0.43137255, 0, 1, 0.22745098, 0.52156866, 0, 1, 0.18431373, 0.43137255, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wak43"]
+gradient = SubResource("Gradient_vbkum")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vwbo5"]
+albedo_texture = SubResource("GradientTexture1D_wak43")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_g3fih"]
+material = SubResource("StandardMaterial3D_vwbo5")
+top_radius = 0.4
+bottom_radius = 1.2
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fsrw3"]
+material = SubResource("StandardMaterial3D_vwbo5")
+top_radius = 0.15
+bottom_radius = 0.8
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vj1e4"]
+material = SubResource("StandardMaterial3D_vwbo5")
+top_radius = 0.0
+bottom_radius = 0.55
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_o5ucb"]
+height = 2.3706665
+radius = 0.5126953
+
+[node name="Pine" type="StaticBody3D" unique_id=1928295313 groups=["Tree"]]
+
+[node name="Wood" type="MeshInstance3D" parent="." unique_id=338221445]
+transform = Transform3D(0.99971527, 0.0238605, 0, -0.0238605, 0.99971527, 0, 0, 0, 1, 0, 0.7948146, 0)
+mesh = SubResource("CylinderMesh_o5ucb")
+
+[node name="LeafsBase" type="MeshInstance3D" parent="." unique_id=397225438]
+transform = Transform3D(0.9999812, -0.0061134854, -0.00022805936, 0.006115702, 0.9999048, 0.01298641, 0.0001415672, -0.012369102, 1.0499195, 0.017818928, 1.631721, 0.006562233)
+mesh = SubResource("CylinderMesh_g3fih")
+
+[node name="LeafsMiddle" type="MeshInstance3D" parent="." unique_id=1299253339]
+transform = Transform3D(0.89542556, 0.027725734, 0.44434708, -0.024835879, 0.99961555, -0.0123245865, -0.44451797, 0, 0.89576995, 0.03324485, 2.544008, -0.012753844)
+mesh = SubResource("CylinderMesh_fsrw3")
+
+[node name="LeafsTop" type="MeshInstance3D" parent="." unique_id=1299624649]
+transform = Transform3D(-0.38488248, -0.02435842, -0.922644, -0.034143195, 0.9993431, -0.012140439, 0.9223337, 0.026829388, -0.3854614, 0, 3.3523417, 0)
+mesh = SubResource("CylinderMesh_vj1e4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1097419451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.198688, 0)
+shape = SubResource("CylinderShape3D_o5ucb")

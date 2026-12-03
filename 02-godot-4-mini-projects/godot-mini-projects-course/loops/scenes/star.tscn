@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bt6mi134yql6w"]
+
+[ext_resource type="Texture2D" uid="uid://bqd3kctw8ecn3" path="res://loops/assets/Star.png" id="1_hqxx0"]
+
+[node name="StarSprite" type="Sprite2D" unique_id=1911712013]
+texture = ExtResource("1_hqxx0")

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://umdyex7kkx50"
+path="res://.godot/imported/character-female-b.obj-5636eddb601b16d0bb887b73a2f62607.mesh"
+
+[deps]
+
+files=["res://.godot/imported/character-female-b.obj-5636eddb601b16d0bb887b73a2f62607.mesh"]
+
+source_file="res://collision/assets/character-female-b.obj"
+dest_files=["res://.godot/imported/character-female-b.obj-5636eddb601b16d0bb887b73a2f62607.mesh", "res://.godot/imported/character-female-b.obj-5636eddb601b16d0bb887b73a2f62607.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

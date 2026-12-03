@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dnhf48oqrxj7k"]
+
+[ext_resource type="Script" uid="uid://cg0y72xotsdw4" path="res://balloon-popper/scripts/balloon.gd" id="1_rw8h8"]
+[ext_resource type="Material" uid="uid://b2qa31hbw26hk" path="res://balloon-popper/assets/balloon/balloon_red_material.tres" id="2_8f4mh"]
+[ext_resource type="ArrayMesh" uid="uid://cahvjn124qo8i" path="res://balloon-popper/assets/balloon/Balloon.obj" id="3_b74c1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o5ucb"]
+radius = 0.6541284
+
+[node name="Balloon" type="Area3D" unique_id=298875395]
+script = ExtResource("1_rw8h8")
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=743431719]
+material_override = ExtResource("2_8f4mh")
+mesh = ExtResource("3_b74c1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1822240315]
+shape = SubResource("SphereShape3D_o5ucb")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

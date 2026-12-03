@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://rkwumsvedlux"]
+
+[ext_resource type="Script" uid="uid://hm8kju38bwrd" path="res://loops/scripts/loops.gd" id="1_etitq"]
+
+[node name="LoopsMain" type="Node2D" unique_id=2121647190]
+script = ExtResource("1_etitq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1208506471]
+zoom = Vector2(2, 2)
