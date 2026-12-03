@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cgcjacfbkat0s"]
+
+[ext_resource type="PackedScene" uid="uid://bphrbskb18v3c" path="res://collision/scenes/pine.tscn" id="1_vbkum"]
+
+[sub_resource type="Environment" id="Environment_o5ucb"]
+background_mode = 1
+background_color = Color(0.08948151, 0.61042196, 0.9285236, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5ucb"]
+lightmap_size_hint = Vector2i(79, 58)
+size = Vector3(10, 0.25, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o5ucb"]
+size = Vector3(10, 0.25, 5)
+
+[node name="CollisionMain" type="Node3D" unique_id=462534002]
+
+[node name="Environment" type="Node3D" parent="." unique_id=618611731]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1291794765]
+environment = SubResource("Environment_o5ucb")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=2124740140]
+transform = Transform3D(5.9604645e-08, 0.8660254, -0.5, -1.0323828e-07, 0.5, 0.8660254, 1, 3.5527133e-15, 1.1920929e-07, 0, 8.4230995, 0)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1619549180]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1192250106]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_o5ucb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1452618975]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_o5ucb")
+
+[node name="Pine" parent="." unique_id=1928295313 instance=ExtResource("1_vbkum")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3473864, -0.59003294, 0)
