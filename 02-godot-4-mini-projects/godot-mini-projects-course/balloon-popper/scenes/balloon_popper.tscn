@@ -17,7 +17,7 @@ transform = Transform3D(0.59275234, -0.68301266, -0.42677677, 0.5890114, 0.00623
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1135123790]
 environment = SubResource("Environment_o5ucb")
 
-[node name="Balloon" type="MeshInstance3D" parent="." unique_id=994082068]
+[node name="Model" type="MeshInstance3D" parent="." unique_id=994082068]
 material_override = ExtResource("1_7ukni")
 mesh = ExtResource("1_3hpdb")
 
