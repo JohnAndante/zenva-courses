@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://cgh314p7sk26r"]
 
-[ext_resource type="Script" uid="uid://0g52idaj0dut" path="res://physics-sandbox/scripts/physics_player.gd" id="1_fakdi"]
-[ext_resource type="Texture2D" uid="uid://bsg6eky534nb7" path="res://physics-sandbox/assets/PhysicsCharacter.png" id="1_vvcgo"]
+[ext_resource type="PackedScene" uid="uid://dp3h7iw8j4cn7" path="res://physics-sandbox/scenes/physics_player.tscn" id="1_fakdi"]
+[ext_resource type="PackedScene" uid="uid://vk3imhspyxcy" path="res://physics-sandbox/scenes/crate.tscn" id="2_rjk4o"]
 
 [sub_resource type="Environment" id="Environment_g3fih"]
 background_color = Color(0.27560988, 0.58307636, 0, 1)
 glow_intensity = 2.55
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5ucb"]
-size = Vector2(18, 18)
 
 [node name="PhysicsMain" type="Node2D" unique_id=125671253]
 
@@ -17,19 +14,388 @@ size = Vector2(18, 18)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1435181656]
 environment = SubResource("Environment_g3fih")
 
-[node name="Player" type="RigidBody2D" parent="." unique_id=338232023]
-mass = 10.0
-gravity_scale = 0.0
-linear_damp = 1.0
-script = ExtResource("1_fakdi")
-
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=453956037]
-texture_filter = 1
-texture = ExtResource("1_vvcgo")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=20516521]
-shape = SubResource("RectangleShape2D_o5ucb")
-debug_color = Color(0, 0.59607846, 0.7019608, 0.21568628)
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=756117229]
 zoom = Vector2(3, 3)
+
+[node name="Player" parent="." unique_id=399678401 instance=ExtResource("1_fakdi")]
+position = Vector2(47, 24)
+
+[node name="Crates" type="Node2D" parent="." unique_id=325287156]
+
+[node name="Crate01" parent="Crates" unique_id=2019628573 instance=ExtResource("2_rjk4o")]
+
+[node name="Crate02" parent="Crates" unique_id=452812507 instance=ExtResource("2_rjk4o")]
+position = Vector2(-107.88675, -58.257904)
+metadata/_scene_painted = true
+
+[node name="Crate03" parent="Crates" unique_id=758108225 instance=ExtResource("2_rjk4o")]
+position = Vector2(-8.8472595, -71.08686)
+metadata/_scene_painted = true
+
+[node name="Crate04" parent="Crates" unique_id=1754829410 instance=ExtResource("2_rjk4o")]
+position = Vector2(104.56067, -60.31054)
+metadata/_scene_painted = true
+
+[node name="Crate05" parent="Crates" unique_id=285943343 instance=ExtResource("2_rjk4o")]
+position = Vector2(134.32382, 9.478958)
+metadata/_scene_painted = true
+
+[node name="Crate06" parent="Crates" unique_id=2016249884 instance=ExtResource("2_rjk4o")]
+position = Vector2(126.11331, 72.59738)
+metadata/_scene_painted = true
+
+[node name="Crate07" parent="Crates" unique_id=1762086634 instance=ExtResource("2_rjk4o")]
+position = Vector2(39.389618, 95.17633)
+metadata/_scene_painted = true
+
+[node name="Crate08" parent="Crates" unique_id=1915217845 instance=ExtResource("2_rjk4o")]
+position = Vector2(-103.78148, 61.821075)
+metadata/_scene_painted = true
+
+[node name="Crate09" parent="Crates" unique_id=1592370749 instance=ExtResource("2_rjk4o")]
+position = Vector2(-135.08412, 11.531586)
+metadata/_scene_painted = true
+
+[node name="Crate10" parent="Crates" unique_id=1900327572 instance=ExtResource("2_rjk4o")]
+position = Vector2(-161.25519, -41.3237)
+metadata/_scene_painted = true
+
+[node name="Crate11" parent="Crates" unique_id=379246188 instance=ExtResource("2_rjk4o")]
+position = Vector2(-62.215683, -91.10002)
+metadata/_scene_painted = true
+
+[node name="Crate12" parent="Crates" unique_id=1902946399 instance=ExtResource("2_rjk4o")]
+position = Vector2(-52.465683, 38.215805)
+metadata/_scene_painted = true
+
+[node name="Crate13" parent="Crates" unique_id=221846179 instance=ExtResource("2_rjk4o")]
+position = Vector2(96.86331, 43.860535)
+metadata/_scene_painted = true
+
+[node name="Crate14" parent="Crates" unique_id=426721938 instance=ExtResource("2_rjk4o")]
+position = Vector2(156.38962, -44.402634)
+metadata/_scene_painted = true
+
+[node name="Crate15" parent="Crates" unique_id=1681981845 instance=ExtResource("2_rjk4o")]
+position = Vector2(78.90277, -93.66581)
+metadata/_scene_painted = true
+
+[node name="Crate16" parent="Crates" unique_id=1427243744 instance=ExtResource("2_rjk4o")]
+position = Vector2(-65.29463, -12.586838)
+metadata/_scene_painted = true
+
+[node name="Crate17" parent="Crates" unique_id=1296866801 instance=ExtResource("2_rjk4o")]
+position = Vector2(-171.00519, 54.123703)
+metadata/_scene_painted = true
+
+[node name="Crate18" parent="Crates" unique_id=120767235 instance=ExtResource("2_rjk4o")]
+position = Vector2(-171.00519, 54.636856)
+metadata/_scene_painted = true
+
+[node name="Crate19" parent="Crates" unique_id=2112509783 instance=ExtResource("2_rjk4o")]
+position = Vector2(-163.30782, 104.41318)
+metadata/_scene_painted = true
+
+[node name="Crate20" parent="Crates" unique_id=42700616 instance=ExtResource("2_rjk4o")]
+position = Vector2(-51.95253, 77.72894)
+metadata/_scene_painted = true
+
+[node name="Crate21" parent="Crates" unique_id=1226991893 instance=ExtResource("2_rjk4o")]
+position = Vector2(-61.189377, 103.38684)
+metadata/_scene_painted = true
+
+[node name="Crate22" parent="Crates" unique_id=648750260 instance=ExtResource("2_rjk4o")]
+position = Vector2(46.573822, 55.663177)
+metadata/_scene_painted = true
+
+[node name="Crate23" parent="Crates" unique_id=961720048 instance=ExtResource("2_rjk4o")]
+position = Vector2(47.086975, 55.663177)
+metadata/_scene_painted = true
+
+[node name="Crate24" parent="Crates" unique_id=1164619642 instance=ExtResource("2_rjk4o")]
+position = Vector2(99.94226, 101.84738)
+metadata/_scene_painted = true
+
+[node name="Crate25" parent="Crates" unique_id=1777797913 instance=ExtResource("2_rjk4o")]
+position = Vector2(163.0607, 72.08423)
+metadata/_scene_painted = true
+
+[node name="Crate26" parent="Crates" unique_id=2127598708 instance=ExtResource("2_rjk4o")]
+position = Vector2(163.57385, 72.08423)
+metadata/_scene_painted = true
+
+[node name="Crate27" parent="Crates" unique_id=342736980 instance=ExtResource("2_rjk4o")]
+position = Vector2(86.60013, -0.27105713)
+metadata/_scene_painted = true
+
+[node name="Crate28" parent="Crates" unique_id=372122292 instance=ExtResource("2_rjk4o")]
+position = Vector2(50.679077, -76.21844)
+metadata/_scene_painted = true
+
+[node name="Crate29" parent="Crates" unique_id=102792409 instance=ExtResource("2_rjk4o")]
+position = Vector2(50.165924, -76.21844)
+metadata/_scene_painted = true
+
+[node name="Crate30" parent="Crates" unique_id=1605743767 instance=ExtResource("2_rjk4o")]
+position = Vector2(50.165924, -75.70528)
+metadata/_scene_painted = true
+
+[node name="Crate31" parent="Crates" unique_id=10525355 instance=ExtResource("2_rjk4o")]
+position = Vector2(-18.084106, -38.757904)
+metadata/_scene_painted = true
+
+[node name="Crate32" parent="Crates" unique_id=437057884 instance=ExtResource("2_rjk4o")]
+position = Vector2(-66.83411, -49.021057)
+metadata/_scene_painted = true
+
+[node name="Crate33" parent="Crates" unique_id=227256903 instance=ExtResource("2_rjk4o")]
+position = Vector2(-67.34726, -49.021057)
+metadata/_scene_painted = true
+
+[node name="Crate34" parent="Crates" unique_id=420913377 instance=ExtResource("2_rjk4o")]
+position = Vector2(-155.61044, -77.24475)
+metadata/_scene_painted = true
+
+[node name="Crate35" parent="Crates" unique_id=510068408 instance=ExtResource("2_rjk4o")]
+position = Vector2(-102.75517, 1.2684174)
+metadata/_scene_painted = true
+
+[node name="Crate36" parent="Crates" unique_id=309532754 instance=ExtResource("2_rjk4o")]
+position = Vector2(-120.7157, -17.205261)
+metadata/_scene_painted = true
+
+[node name="Crate37" parent="Crates" unique_id=957208738 instance=ExtResource("2_rjk4o")]
+position = Vector2(-134.05782, -47.99475)
+metadata/_scene_painted = true
+
+[node name="Crate38" parent="Crates" unique_id=1201088600 instance=ExtResource("2_rjk4o")]
+position = Vector2(-123.281494, -86.99476)
+metadata/_scene_painted = true
+
+[node name="Crate39" parent="Crates" unique_id=705174092 instance=ExtResource("2_rjk4o")]
+position = Vector2(-71.45253, -75.19212)
+metadata/_scene_painted = true
+
+[node name="Crate40" parent="Crates" unique_id=992002038 instance=ExtResource("2_rjk4o")]
+position = Vector2(-11.413055, -90.07371)
+metadata/_scene_painted = true
+
+[node name="Crate41" parent="Crates" unique_id=84004748 instance=ExtResource("2_rjk4o")]
+position = Vector2(47.60013, -33.626328)
+metadata/_scene_painted = true
+
+[node name="Crate42" parent="Crates" unique_id=328431459 instance=ExtResource("2_rjk4o")]
+position = Vector2(6.5474854, 32.057907)
+metadata/_scene_painted = true
+
+[node name="Crate43" parent="Crates" unique_id=348614144 instance=ExtResource("2_rjk4o")]
+position = Vector2(7.0606384, 32.057907)
+metadata/_scene_painted = true
+
+[node name="Crate44" parent="Crates" unique_id=652180862 instance=ExtResource("2_rjk4o")]
+position = Vector2(-1.6630249, 87.99213)
+metadata/_scene_painted = true
+
+[node name="Crate45" parent="Crates" unique_id=2034383378 instance=ExtResource("2_rjk4o")]
+position = Vector2(-20.649872, 44.373703)
+metadata/_scene_painted = true
+
+[node name="Crate46" parent="Crates" unique_id=1730102615 instance=ExtResource("2_rjk4o")]
+position = Vector2(-84.28148, 29.492111)
+metadata/_scene_painted = true
+
+[node name="Crate47" parent="Crates" unique_id=142061466 instance=ExtResource("2_rjk4o")]
+position = Vector2(-83.768326, 29.492111)
+metadata/_scene_painted = true
+
+[node name="Crate48" parent="Crates" unique_id=922987177 instance=ExtResource("2_rjk4o")]
+position = Vector2(-138.67622, 60.794754)
+metadata/_scene_painted = true
+
+[node name="Crate49" parent="Crates" unique_id=214403770 instance=ExtResource("2_rjk4o")]
+position = Vector2(-138.16307, 60.794754)
+metadata/_scene_painted = true
+
+[node name="Crate50" parent="Crates" unique_id=2037979058 instance=ExtResource("2_rjk4o")]
+position = Vector2(-122.768326, 92.09738)
+metadata/_scene_painted = true
+
+[node name="Crate51" parent="Crates" unique_id=502118439 instance=ExtResource("2_rjk4o")]
+position = Vector2(-79.1499, 84.399994)
+metadata/_scene_painted = true
+
+[node name="Crate52" parent="Crates" unique_id=1387601256 instance=ExtResource("2_rjk4o")]
+position = Vector2(-74.018326, 54.123703)
+metadata/_scene_painted = true
+
+[node name="Crate53" parent="Crates" unique_id=302766816 instance=ExtResource("2_rjk4o")]
+position = Vector2(-168.43939, 7.4263153)
+metadata/_scene_painted = true
+
+[node name="Crate54" parent="Crates" unique_id=1243625908 instance=ExtResource("2_rjk4o")]
+position = Vector2(-176.13676, -68.00791)
+metadata/_scene_painted = true
+
+[node name="Crate55" parent="Crates" unique_id=679113120 instance=ExtResource("2_rjk4o")]
+position = Vector2(133.81067, -78.27107)
+metadata/_scene_painted = true
+
+[node name="Crate56" parent="Crates" unique_id=822213518 instance=ExtResource("2_rjk4o")]
+position = Vector2(130.73172, -33.626328)
+metadata/_scene_painted = true
+
+[node name="Crate57" parent="Crates" unique_id=671859557 instance=ExtResource("2_rjk4o")]
+position = Vector2(77.876465, -42.350006)
+metadata/_scene_painted = true
+
+[node name="Crate58" parent="Crates" unique_id=1458989443 instance=ExtResource("2_rjk4o")]
+position = Vector2(-37.070953, 10.505264)
+metadata/_scene_painted = true
+
+[node name="Crate59" parent="Crates" unique_id=2107677262 instance=ExtResource("2_rjk4o")]
+position = Vector2(22.968536, -20.797379)
+metadata/_scene_painted = true
+
+[node name="Crate60" parent="Crates" unique_id=1734141698 instance=ExtResource("2_rjk4o")]
+position = Vector2(19.889587, -52.100006)
+metadata/_scene_painted = true
+
+[node name="Crate61" parent="Crates" unique_id=219389283 instance=ExtResource("2_rjk4o")]
+position = Vector2(-49.899887, -37.731583)
+metadata/_scene_painted = true
+
+[node name="Crate62" parent="Crates" unique_id=763006300 instance=ExtResource("2_rjk4o")]
+position = Vector2(-42.20253, -62.876328)
+metadata/_scene_painted = true
+
+[node name="Crate63" parent="Crates" unique_id=9360000 instance=ExtResource("2_rjk4o")]
+position = Vector2(-41.68936, -62.876328)
+metadata/_scene_painted = true
+
+[node name="Crate64" parent="Crates" unique_id=848619415 instance=ExtResource("2_rjk4o")]
+position = Vector2(-41.68936, -63.38949)
+metadata/_scene_painted = true
+
+[node name="Crate65" parent="Crates" unique_id=1706935065 instance=ExtResource("2_rjk4o")]
+position = Vector2(-40.663055, -89.56055)
+metadata/_scene_painted = true
+
+[node name="Crate66" parent="Crates" unique_id=2039569355 instance=ExtResource("2_rjk4o")]
+position = Vector2(157.92911, 45.40001)
+metadata/_scene_painted = true
+
+[node name="Crate67" parent="Crates" unique_id=1952726669 instance=ExtResource("2_rjk4o")]
+position = Vector2(24, -96)
+metadata/_scene_painted = true
+
+[node name="Crate68" parent="Crates" unique_id=1252118454 instance=ExtResource("2_rjk4o")]
+position = Vector2(168, -80)
+metadata/_scene_painted = true
+
+[node name="Crate69" parent="Crates" unique_id=1350399899 instance=ExtResource("2_rjk4o")]
+position = Vector2(168, -16)
+metadata/_scene_painted = true
+
+[node name="Crate70" parent="Crates" unique_id=607593179 instance=ExtResource("2_rjk4o")]
+position = Vector2(176, 16)
+metadata/_scene_painted = true
+
+[node name="Crate71" parent="Crates" unique_id=1532133558 instance=ExtResource("2_rjk4o")]
+position = Vector2(120, 32)
+metadata/_scene_painted = true
+
+[node name="Crate72" parent="Crates" unique_id=593044326 instance=ExtResource("2_rjk4o")]
+position = Vector2(72, 80)
+metadata/_scene_painted = true
+
+[node name="Crate73" parent="Crates" unique_id=1222772619 instance=ExtResource("2_rjk4o")]
+position = Vector2(56, -8)
+metadata/_scene_painted = true
+
+[node name="Crate74" parent="Crates" unique_id=29385975 instance=ExtResource("2_rjk4o")]
+position = Vector2(24, 8)
+metadata/_scene_painted = true
+
+[node name="Crate75" parent="Crates" unique_id=748070572 instance=ExtResource("2_rjk4o")]
+position = Vector2(16, 64)
+metadata/_scene_painted = true
+
+[node name="Crate76" parent="Crates" unique_id=540109292 instance=ExtResource("2_rjk4o")]
+position = Vector2(-24, 72)
+metadata/_scene_painted = true
+
+[node name="Crate77" parent="Crates" unique_id=2059498908 instance=ExtResource("2_rjk4o")]
+position = Vector2(-32, 96)
+metadata/_scene_painted = true
+
+[node name="Crate78" parent="Crates" unique_id=2139073970 instance=ExtResource("2_rjk4o")]
+position = Vector2(-160, 80)
+metadata/_scene_painted = true
+
+[node name="Crate79" parent="Crates" unique_id=802905970 instance=ExtResource("2_rjk4o")]
+position = Vector2(-192, 96)
+metadata/_scene_painted = true
+
+[node name="Crate80" parent="Crates" unique_id=825015930 instance=ExtResource("2_rjk4o")]
+position = Vector2(-136, 40)
+metadata/_scene_painted = true
+
+[node name="Crate81" parent="Crates" unique_id=35186338 instance=ExtResource("2_rjk4o")]
+position = Vector2(-144, 40)
+metadata/_scene_painted = true
+
+[node name="Crate82" parent="Crates" unique_id=796463332 instance=ExtResource("2_rjk4o")]
+position = Vector2(-184, 32)
+metadata/_scene_painted = true
+
+[node name="Crate83" parent="Crates" unique_id=1213786401 instance=ExtResource("2_rjk4o")]
+position = Vector2(-152, -16)
+metadata/_scene_painted = true
+
+[node name="Crate84" parent="Crates" unique_id=802468523 instance=ExtResource("2_rjk4o")]
+position = Vector2(-184, -24)
+metadata/_scene_painted = true
+
+[node name="Crate85" parent="Crates" unique_id=1393038411 instance=ExtResource("2_rjk4o")]
+position = Vector2(-88, -32)
+metadata/_scene_painted = true
+
+[node name="Crate86" parent="Crates" unique_id=152917598 instance=ExtResource("2_rjk4o")]
+position = Vector2(-96, -96)
+metadata/_scene_painted = true
+
+[node name="Crate87" parent="Crates" unique_id=2090314418 instance=ExtResource("2_rjk4o")]
+position = Vector2(-160, -96)
+metadata/_scene_painted = true
+
+[node name="Crate88" parent="Crates" unique_id=178378430 instance=ExtResource("2_rjk4o")]
+position = Vector2(-192, -96)
+metadata/_scene_painted = true
+
+[node name="Crate89" parent="Crates" unique_id=721123676 instance=ExtResource("2_rjk4o")]
+position = Vector2(52, -108)
+metadata/_scene_painted = true
+
+[node name="Crate90" parent="Crates" unique_id=1664418018 instance=ExtResource("2_rjk4o")]
+position = Vector2(108, -92)
+metadata/_scene_painted = true
+
+[node name="Crate91" parent="Crates" unique_id=134630895 instance=ExtResource("2_rjk4o")]
+position = Vector2(84, -68)
+metadata/_scene_painted = true
+
+[node name="Crate92" parent="Crates" unique_id=560565593 instance=ExtResource("2_rjk4o")]
+position = Vector2(52, -52)
+metadata/_scene_painted = true
+
+[node name="Crate93" parent="Crates" unique_id=675386004 instance=ExtResource("2_rjk4o")]
+position = Vector2(28, -76)
+metadata/_scene_painted = true
+
+[node name="Crate94" parent="Crates" unique_id=132827333 instance=ExtResource("2_rjk4o")]
+position = Vector2(-12, -20)
+metadata/_scene_painted = true
+
+[node name="Crate95" parent="Crates" unique_id=1718355562 instance=ExtResource("2_rjk4o")]
+position = Vector2(-68, 12)
+metadata/_scene_painted = true
