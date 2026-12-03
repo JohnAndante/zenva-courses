@@ -7,7 +7,7 @@
 background_mode = 1
 background_color = Color(0.43989998, 0.79099005, 0.83, 1)
 
-[node name="Main" type="Node3D" unique_id=1380372368]
+[node name="BalloonPopperMain" type="Node3D" unique_id=1380372368]
 
 [node name="UI" type="Control" parent="." unique_id=760226981]
 layout_mode = 3
