@@ -1,3 +1,5 @@
+<img width="1080" height="632" alt="image" src="https://github.com/user-attachments/assets/b50d308e-a5af-45c7-9c3f-abd74965ae22" />
+
 # Zenva Courses
 
 Esse repositório contém os projetos e arquivos dos cursos em desenvolvimento de jogos e programação da Zenva. Cada pasta representa um curso específico, com seus respectivos projetos e materiais de estudo.
