@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://ba5nx6yg0sqej"]
 
 [ext_resource type="Texture2D" uid="uid://htw403ee63pe" path="res://assets/sprites/characters/character_0000.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://dkhqnuwcwatoc" path="res://scripts/player.gd" id="1_g2els"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o5ucb"]
 height = 26.0
 
 [node name="Player" type="CharacterBody2D" unique_id=717786982]
+script = ExtResource("1_g2els")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1862857171]
 texture = ExtResource("1_3vyb7")
