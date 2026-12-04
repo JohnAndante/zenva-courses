@@ -8,19 +8,26 @@ extends CharacterBody2D
 
 var move_input: float
 
+@onready var sprite: Sprite2D = $Sprite
+
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
-	
+
 	move_input = Input.get_axis("move_left", "move_right")
-	
+
 	if move_input != 0:
 		velocity.x = lerp(velocity.x, move_input * move_speed, acceleration * delta)
 	else:
 		velocity.x = lerp(velocity.x, 0.0, braking * delta)
-	
+
 	if Input.is_action_pressed("jump") and is_on_floor():
 		velocity.y = -jump_force
 
 	move_and_slide()
+
+
+func _process(delta: float) -> void:
+	if velocity.x != 0:
+		sprite.flip_h = velocity.x > 0
