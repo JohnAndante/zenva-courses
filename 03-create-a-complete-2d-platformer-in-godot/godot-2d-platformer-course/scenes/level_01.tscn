@@ -1,8 +1,13 @@
 [gd_scene format=4 uid="uid://ckf6lu7bhrdm8"]
 
-[ext_resource type="TileSet" uid="uid://ctb73fevn4nf7" path="res://assets/sprites/tiles/new_tile_set.tres" id="1_bpt1m"]
+[ext_resource type="Texture2D" uid="uid://bsuge433l00n" path="res://assets/sprites/backgrounds/backgroundForest.png" id="1_4lj41"]
+[ext_resource type="TileSet" uid="uid://ctb73fevn4nf7" path="res://assets/sprites/tiles/default_tileset.tres" id="1_bpt1m"]
 
 [node name="Main" type="Node2D" unique_id=491738778]
+
+[node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=1844922907]
+position = Vector2(381, -88)
+texture = ExtResource("1_4lj41")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=405318077]
 texture_filter = 1
