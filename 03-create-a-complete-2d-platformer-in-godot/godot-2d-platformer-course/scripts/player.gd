@@ -9,6 +9,7 @@ extends CharacterBody2D
 var move_input: float
 
 @onready var sprite: Sprite2D = $Sprite
+@onready var anim: AnimationPlayer = $AnimationPlayer
 
 
 func _physics_process(delta: float) -> void:
@@ -28,6 +29,20 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if velocity.x != 0:
 		sprite.flip_h = velocity.x > 0
+
+	_manage_animation()
+
+
+func _manage_animation() -> void:
+	if not is_on_floor() and velocity.y != 0:
+		anim.play("jump")
+		return
+
+	if move_input != 0:
+		anim.play("move")
+		return
+
+	anim.play("idle")
